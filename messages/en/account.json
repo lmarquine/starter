@@ -1,0 +1,49 @@
+{
+  "title": "My account",
+  "profile": {
+    "title": "Profile",
+    "name": "Name",
+    "email": "Email",
+    "save": "Save",
+    "saved": "Profile updated.",
+    "saveError": "Could not save. Please try again.",
+    "nameInvalid": "Enter a name up to 100 characters."
+  },
+  "avatar": {
+    "alt": "Your profile picture",
+    "change": "Change photo",
+    "hint": "PNG, JPEG or WebP, up to 2 MB.",
+    "saved": "Photo updated.",
+    "errors": {
+      "unauthorized": "Your session expired. Please sign in again.",
+      "type": "Unsupported format. Use PNG, JPEG or WebP.",
+      "size": "The image must be at most 2 MB.",
+      "upload": "Could not upload the image. Please try again."
+    }
+  },
+  "security": { "title": "Security" },
+  "billing": {
+    "title": "Subscription",
+    "description": "See your plan, payments and billing methods.",
+    "link": "Manage subscription"
+  },
+  "privacy": {
+    "title": "Privacy and data (LGPD)",
+    "description": "Exercise your data subject rights under article 18 of the LGPD.",
+    "export": {
+      "body": "Download a copy of your personal data as JSON (access and portability).",
+      "button": "Download my data"
+    },
+    "delete": {
+      "description": "Deleting your account removes your profile, sessions, sign-in methods and files. Payment records are kept for the period required by tax law.",
+      "button": "Delete my account",
+      "title": "Permanently delete your account?",
+      "body": "We will send you a confirmation email. Your account is only deleted when you open the email link in this browser. This cannot be undone.",
+      "cancel": "Cancel",
+      "confirm": "Send confirmation email",
+      "error": "Could not start the deletion. Sign in again and retry.",
+      "sentTitle": "Confirm via email",
+      "sentBody": "We sent a confirmation link to your email. Open it in this browser to finish deleting your account."
+    }
+  }
+}

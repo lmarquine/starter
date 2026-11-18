@@ -1,0 +1,42 @@
+{
+  "title": "Assinatura",
+  "subtitle": "Gerencie seu plano e forma de pagamento.",
+  "status": {
+    "title": "Plano atual",
+    "free": "Gratuito",
+    "pro": "Pro",
+    "activeUntil": "Acesso ativo até {date}",
+    "renewsOn": "Renova em {date}",
+    "cancelsOn": "Cancela em {date}"
+  },
+  "upgrade": {
+    "title": "Assinar o Pro",
+    "description": "Escolha como pagar. As duas opções liberam o mesmo acesso."
+  },
+  "card": {
+    "title": "Cartão de crédito",
+    "description": "Cobrança mensal automática. Cancele quando quiser.",
+    "subscribe": "Assinar com cartão",
+    "manage": "Gerenciar assinatura",
+    "pixActive": "Você já tem acesso via Pix. A assinatura no cartão fica disponível quando ele terminar."
+  },
+  "pix": {
+    "title": "Pix",
+    "description": "{price} por {days} dias de acesso. Sem renovação automática.",
+    "pay": "Pagar com Pix",
+    "scan": "Escaneie o QR Code no app do seu banco ou use o Pix copia e cola.",
+    "qrAlt": "QR Code Pix",
+    "copyLabel": "Pix copia e cola",
+    "copy": "Copiar código",
+    "copied": "Código copiado",
+    "waiting": "Aguardando pagamento…",
+    "paid": "Pagamento confirmado! Seu acesso Pro está ativo.",
+    "expired": "Este Pix expirou. Gere um novo para continuar."
+  },
+  "unavailable": "Forma de pagamento indisponível no momento.",
+  "errors": {
+    "unauthorized": "Sua sessão expirou. Entre novamente.",
+    "pixCreate": "Não foi possível gerar o Pix. Tente novamente.",
+    "stripe": "Não foi possível abrir o pagamento com cartão. Tente novamente."
+  }
+}

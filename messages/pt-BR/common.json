@@ -1,0 +1,33 @@
+{
+  "appName": "Starter",
+  "nav": {
+    "home": "Início",
+    "signIn": "Entrar",
+    "signUp": "Criar conta",
+    "account": "Minha conta",
+    "billing": "Assinatura",
+    "signOut": "Sair"
+  },
+  "home": {
+    "title": "Bem-vindo ao Starter",
+    "subtitle": "Sua plataforma começa aqui.",
+    "cta": "Começar agora"
+  },
+  "footer": {
+    "terms": "Termos de uso",
+    "privacy": "Política de privacidade",
+    "developedBy": "Desenvolvido por",
+    "opensNewTab": "(abre em nova aba)"
+  },
+  "cookies": {
+    "message": "Usamos cookies essenciais para login e segurança. Cookies opcionais só com sua permissão.",
+    "acceptAll": "Aceitar todos",
+    "essentialOnly": "Somente essenciais",
+    "learnMore": "Saiba mais"
+  },
+  "errors": {
+    "generic": "Algo deu errado. Tente novamente.",
+    "notFound": "Página não encontrada"
+  },
+  "loading": "Carregando…"
+}

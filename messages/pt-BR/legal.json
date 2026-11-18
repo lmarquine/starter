@@ -1,0 +1,118 @@
+{
+  "reviewNotice": "Texto provisório: este documento é um modelo e deve ser revisado por um advogado antes de entrar em produção.",
+  "version": "Versão {version}",
+  "terms": {
+    "title": "Termos de uso",
+    "sections": [
+      {
+        "title": "1. Aceitação",
+        "paragraphs": [
+          "Ao criar uma conta ou usar o Starter, você concorda com estes Termos de uso e com a Política de privacidade. Se não concordar, não utilize o serviço."
+        ]
+      },
+      {
+        "title": "2. Conta",
+        "paragraphs": [
+          "Você é responsável pelas informações fornecidas e pela segurança das suas credenciais. Recomendamos ativar a verificação em duas etapas ou usar passkeys.",
+          "Você pode excluir sua conta a qualquer momento em Minha conta > Privacidade e dados."
+        ]
+      },
+      {
+        "title": "3. Planos e pagamentos",
+        "paragraphs": [
+          "Planos pagos são cobrados por cartão (Stripe) ou Pix (Woovi). Valores, períodos e condições de cancelamento são exibidos antes da contratação.",
+          "O cancelamento interrompe renovações futuras; o acesso permanece até o fim do período já pago."
+        ]
+      },
+      {
+        "title": "4. Uso aceitável",
+        "paragraphs": [
+          "É proibido usar o serviço para atividades ilícitas, violar direitos de terceiros, tentar acessar dados de outros usuários ou comprometer a segurança da plataforma."
+        ]
+      },
+      {
+        "title": "5. Responsabilidade",
+        "paragraphs": [
+          "O serviço é fornecido no estado em que se encontra. Empregamos esforços razoáveis para mantê-lo disponível e seguro, sem garantia de funcionamento ininterrupto."
+        ]
+      },
+      {
+        "title": "6. Alterações e foro",
+        "paragraphs": [
+          "Podemos atualizar estes termos; mudanças relevantes serão comunicadas e a nova versão poderá exigir novo aceite.",
+          "Aplica-se a legislação brasileira, incluindo o Código de Defesa do Consumidor. Fica eleito o foro do domicílio do consumidor."
+        ]
+      }
+    ]
+  },
+  "privacy": {
+    "title": "Política de privacidade",
+    "sections": [
+      {
+        "title": "1. Controlador",
+        "paragraphs": [
+          "O controlador dos dados pessoais é [RAZÃO SOCIAL], inscrita no CNPJ [00.000.000/0000-00], com sede em [ENDEREÇO], nos termos da Lei nº 13.709/2018 (LGPD)."
+        ]
+      },
+      {
+        "title": "2. Dados que coletamos",
+        "paragraphs": [
+          "Cadastro: nome, e-mail, foto de perfil (opcional) e senha (armazenada apenas como hash).",
+          "Login social (Google, LinkedIn): identificador da conta, nome, e-mail e foto fornecidos pelo provedor.",
+          "Segurança: sessões (endereço IP, navegador, datas), fatores de autenticação (2FA, passkeys).",
+          "Pagamentos: plano, status e histórico de cobranças. Dados de cartão são tratados diretamente pela Stripe e não são armazenados por nós.",
+          "Registros de aceite dos Termos e desta Política (versão e data)."
+        ]
+      },
+      {
+        "title": "3. Finalidades e bases legais",
+        "paragraphs": [
+          "Execução de contrato (art. 7º, V): criar e manter sua conta, autenticar você e prestar o serviço contratado.",
+          "Cumprimento de obrigação legal (art. 7º, II): emissão e guarda de registros fiscais e de pagamento; guarda de registros de acesso (Marco Civil da Internet, art. 15).",
+          "Legítimo interesse (art. 7º, IX): segurança, prevenção a fraudes e monitoramento de erros.",
+          "Consentimento (art. 7º, I): cookies opcionais, que você pode recusar a qualquer momento."
+        ]
+      },
+      {
+        "title": "4. Compartilhamento com operadores",
+        "paragraphs": [
+          "Compartilhamos dados apenas com operadores necessários à prestação do serviço: Resend e/ou AWS SES (envio de e-mails), Backblaze B2 (armazenamento de arquivos), Stripe (pagamentos por cartão), Woovi (pagamentos via Pix), Sentry (monitoramento de erros) e Railway (hospedagem).",
+          "Alguns operadores estão fora do Brasil; a transferência internacional ocorre com base no art. 33 da LGPD, mediante cláusulas contratuais e garantias adequadas."
+        ]
+      },
+      {
+        "title": "5. Retenção",
+        "paragraphs": [
+          "Mantemos seus dados enquanto a conta estiver ativa. Ao excluir a conta, apagamos perfil, sessões, métodos de acesso, consentimentos e arquivos.",
+          "Registros de pagamento são mantidos pelo prazo exigido pela legislação fiscal e tributária (em regra, 5 anos), mesmo após a exclusão da conta. Registros de acesso são mantidos por 6 meses."
+        ]
+      },
+      {
+        "title": "6. Seus direitos (art. 18 da LGPD)",
+        "paragraphs": [
+          "Você pode solicitar: confirmação da existência de tratamento; acesso aos dados; correção de dados incompletos ou desatualizados; anonimização, bloqueio ou eliminação de dados desnecessários; portabilidade; eliminação dos dados tratados com consentimento; informação sobre compartilhamentos; e revogação do consentimento.",
+          "Pelo próprio aplicativo, em Minha conta: edite seu nome e foto (correção), baixe seus dados em JSON (acesso e portabilidade) e exclua sua conta (eliminação). Para os demais pedidos, contate o Encarregado.",
+          "Você também pode peticionar à Autoridade Nacional de Proteção de Dados (ANPD)."
+        ]
+      },
+      {
+        "title": "7. Cookies",
+        "paragraphs": [
+          "Usamos cookies essenciais para login, segurança e preferências de idioma. Cookies opcionais (como análise de uso) só são ativados com sua permissão, registrada no banner de cookies."
+        ]
+      },
+      {
+        "title": "8. Segurança",
+        "paragraphs": [
+          "Adotamos medidas técnicas e administrativas como criptografia em trânsito, hash de senhas, autenticação em duas etapas e controle de acesso. Incidentes relevantes serão comunicados à ANPD e aos titulares, conforme o art. 48 da LGPD."
+        ]
+      },
+      {
+        "title": "9. Encarregado (DPO)",
+        "paragraphs": [
+          "Encarregado pelo tratamento de dados pessoais: [NOME DO ENCARREGADO], e-mail [privacidade@exemplo.com.br]."
+        ]
+      }
+    ]
+  }
+}

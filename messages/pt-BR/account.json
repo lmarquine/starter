@@ -1,0 +1,49 @@
+{
+  "title": "Minha conta",
+  "profile": {
+    "title": "Perfil",
+    "name": "Nome",
+    "email": "E-mail",
+    "save": "Salvar",
+    "saved": "Perfil atualizado.",
+    "saveError": "Não foi possível salvar. Tente novamente.",
+    "nameInvalid": "Informe um nome com até 100 caracteres."
+  },
+  "avatar": {
+    "alt": "Sua foto de perfil",
+    "change": "Alterar foto",
+    "hint": "PNG, JPEG ou WebP, até 2 MB.",
+    "saved": "Foto atualizada.",
+    "errors": {
+      "unauthorized": "Sua sessão expirou. Entre novamente.",
+      "type": "Formato não suportado. Use PNG, JPEG ou WebP.",
+      "size": "A imagem deve ter no máximo 2 MB.",
+      "upload": "Não foi possível enviar a imagem. Tente novamente."
+    }
+  },
+  "security": { "title": "Segurança" },
+  "billing": {
+    "title": "Assinatura",
+    "description": "Veja seu plano, pagamentos e formas de cobrança.",
+    "link": "Gerenciar assinatura"
+  },
+  "privacy": {
+    "title": "Privacidade e dados (LGPD)",
+    "description": "Exerça seus direitos de titular previstos no art. 18 da LGPD.",
+    "export": {
+      "body": "Baixe uma cópia dos seus dados pessoais em formato JSON (portabilidade e acesso).",
+      "button": "Baixar meus dados"
+    },
+    "delete": {
+      "description": "Excluir sua conta remove seu perfil, sessões, métodos de acesso e arquivos. Registros de pagamento são mantidos pelo prazo exigido pela legislação fiscal.",
+      "button": "Excluir minha conta",
+      "title": "Excluir conta permanentemente?",
+      "body": "Enviaremos um e-mail de confirmação. Sua conta só será excluída quando você abrir o link do e-mail neste navegador. Essa ação não pode ser desfeita.",
+      "cancel": "Cancelar",
+      "confirm": "Enviar e-mail de confirmação",
+      "error": "Não foi possível iniciar a exclusão. Entre novamente e tente de novo.",
+      "sentTitle": "Confirme pelo seu e-mail",
+      "sentBody": "Enviamos um link de confirmação para o seu e-mail. Abra-o neste navegador para concluir a exclusão da conta."
+    }
+  }
+}

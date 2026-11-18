@@ -1,0 +1,116 @@
+{
+  "reviewNotice": "Draft text: this document is a template and must be reviewed by a lawyer before going to production.",
+  "version": "Version {version}",
+  "terms": {
+    "title": "Terms of use",
+    "sections": [
+      {
+        "title": "1. Acceptance",
+        "paragraphs": [
+          "By creating an account or using Starter you agree to these Terms of use and to the Privacy policy. If you do not agree, do not use the service."
+        ]
+      },
+      {
+        "title": "2. Account",
+        "paragraphs": [
+          "You are responsible for the information you provide and for keeping your credentials safe. We recommend enabling two-factor authentication or using passkeys.",
+          "You can delete your account at any time under My account > Privacy and data."
+        ]
+      },
+      {
+        "title": "3. Plans and payments",
+        "paragraphs": [
+          "Paid plans are charged by card (Stripe) or Pix (Woovi). Prices, periods and cancellation terms are shown before purchase.",
+          "Cancelling stops future renewals; access remains until the end of the period already paid."
+        ]
+      },
+      {
+        "title": "4. Acceptable use",
+        "paragraphs": [
+          "You may not use the service for unlawful activities, to infringe third-party rights, to try to access other users' data or to compromise the platform's security."
+        ]
+      },
+      {
+        "title": "5. Liability",
+        "paragraphs": [
+          "The service is provided as is. We make reasonable efforts to keep it available and secure, without guaranteeing uninterrupted operation."
+        ]
+      },
+      {
+        "title": "6. Changes and jurisdiction",
+        "paragraphs": [
+          "We may update these terms; relevant changes will be announced and the new version may require renewed acceptance.",
+          "Brazilian law applies, including the Consumer Protection Code. The courts of the consumer's domicile have jurisdiction."
+        ]
+      }
+    ]
+  },
+  "privacy": {
+    "title": "Privacy policy",
+    "sections": [
+      {
+        "title": "1. Controller",
+        "paragraphs": [
+          "The controller of personal data is [COMPANY NAME], CNPJ [00.000.000/0000-00], located at [ADDRESS], under Law No. 13,709/2018 (LGPD)."
+        ]
+      },
+      {
+        "title": "2. Data we collect",
+        "paragraphs": [
+          "Registration: name, email, profile picture (optional) and password (stored only as a hash).",
+          "Social sign-in (Google, LinkedIn): account identifier, name, email and picture provided by the provider.",
+          "Security: sessions (IP address, browser, dates), authentication factors (2FA, passkeys).",
+          "Payments: plan, status and charge history. Card data is handled directly by Stripe and is not stored by us.",
+          "Records of acceptance of the Terms and this Policy (version and date)."
+        ]
+      },
+      {
+        "title": "3. Purposes and legal bases",
+        "paragraphs": [
+          "Performance of contract (art. 7, V): creating and maintaining your account, authenticating you and providing the service.",
+          "Legal obligation (art. 7, II): issuing and keeping tax and payment records; keeping access logs (Marco Civil da Internet, art. 15).",
+          "Legitimate interest (art. 7, IX): security, fraud prevention and error monitoring.",
+          "Consent (art. 7, I): optional cookies, which you can refuse at any time."
+        ]
+      },
+      {
+        "title": "4. Sharing with processors",
+        "paragraphs": [
+          "We only share data with processors needed to run the service: Resend and/or AWS SES (email delivery), Backblaze B2 (file storage), Stripe (card payments), Woovi (Pix payments), Sentry (error monitoring) and Railway (hosting).",
+          "Some processors are outside Brazil; international transfers rely on art. 33 of the LGPD, with contractual clauses and adequate safeguards."
+        ]
+      },
+      {
+        "title": "5. Retention",
+        "paragraphs": [
+          "We keep your data while your account is active. When you delete your account, we erase your profile, sessions, sign-in methods, consents and files.",
+          "Payment records are kept for the period required by tax law (generally 5 years), even after account deletion. Access logs are kept for 6 months."
+        ]
+      },
+      {
+        "title": "6. Your rights (LGPD art. 18)",
+        "paragraphs": [
+          "You may request: confirmation that processing exists; access to your data; correction of incomplete or outdated data; anonymisation, blocking or deletion of unnecessary data; portability; deletion of data processed based on consent; information about sharing; and withdrawal of consent.",
+          "In the app, under My account: edit your name and picture (correction), download your data as JSON (access and portability) and delete your account (deletion). For other requests, contact the Data Protection Officer.",
+          "You may also file a complaint with the National Data Protection Authority (ANPD)."
+        ]
+      },
+      {
+        "title": "7. Cookies",
+        "paragraphs": [
+          "We use essential cookies for sign-in, security and language preferences. Optional cookies (such as usage analytics) are only enabled with your permission, recorded in the cookie banner."
+        ]
+      },
+      {
+        "title": "8. Security",
+        "paragraphs": [
+          "We adopt technical and administrative measures such as encryption in transit, password hashing, two-factor authentication and access control. Relevant incidents will be reported to the ANPD and to data subjects, under art. 48 of the LGPD."
+        ]
+      },
+      {
+        "title": "9. Data Protection Officer (DPO)",
+        "paragraphs": ["Data Protection Officer: [DPO NAME], email [privacy@example.com]."]
+      }
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "appName": "Starter",
+  "nav": {
+    "home": "Home",
+    "signIn": "Sign in",
+    "signUp": "Sign up",
+    "account": "My account",
+    "billing": "Subscription",
+    "signOut": "Sign out"
+  },
+  "home": {
+    "title": "Welcome to Starter",
+    "subtitle": "Your platform starts here.",
+    "cta": "Get started"
+  },
+  "footer": {
+    "terms": "Terms of use",
+    "privacy": "Privacy policy",
+    "developedBy": "Developed by",
+    "opensNewTab": "(opens in a new tab)"
+  },
+  "cookies": {
+    "message": "We use essential cookies for sign-in and security. Optional cookies only with your permission.",
+    "acceptAll": "Accept all",
+    "essentialOnly": "Essential only",
+    "learnMore": "Learn more"
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "notFound": "Page not found"
+  },
+  "loading": "Loading…"
+}

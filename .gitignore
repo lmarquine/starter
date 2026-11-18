@@ -1,0 +1,35 @@
+# deps
+/node_modules
+/.pnp
+.pnp.*
+
+# next
+/.next/
+/out/
+/build
+next-env.d.ts
+*.tsbuildinfo
+
+# testing
+/coverage
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/e2e/.auth/
+
+# env (only the example is committed)
+.env*
+!.env.example
+
+# misc
+.DS_Store
+*.pem
+*.log
+.pnpm-debug.log*
+.vercel
+.sentryclirc
+/.vitest/
+
+# Playwright MCP screenshots/logs
+/.playwright-mcp/

@@ -1,0 +1,42 @@
+{
+  "title": "Subscription",
+  "subtitle": "Manage your plan and payment method.",
+  "status": {
+    "title": "Current plan",
+    "free": "Free",
+    "pro": "Pro",
+    "activeUntil": "Access active until {date}",
+    "renewsOn": "Renews on {date}",
+    "cancelsOn": "Cancels on {date}"
+  },
+  "upgrade": {
+    "title": "Get Pro",
+    "description": "Choose how to pay. Both options unlock the same access."
+  },
+  "card": {
+    "title": "Credit card",
+    "description": "Automatic monthly billing. Cancel anytime.",
+    "subscribe": "Subscribe with card",
+    "manage": "Manage subscription",
+    "pixActive": "You already have access via Pix. Card subscription becomes available when it ends."
+  },
+  "pix": {
+    "title": "Pix",
+    "description": "{price} for {days} days of access. No automatic renewal.",
+    "pay": "Pay with Pix",
+    "scan": "Scan the QR code in your bank app or use Pix copy and paste.",
+    "qrAlt": "Pix QR code",
+    "copyLabel": "Pix copy and paste",
+    "copy": "Copy code",
+    "copied": "Code copied",
+    "waiting": "Waiting for payment…",
+    "paid": "Payment confirmed! Your Pro access is active.",
+    "expired": "This Pix has expired. Generate a new one to continue."
+  },
+  "unavailable": "Payment method currently unavailable.",
+  "errors": {
+    "unauthorized": "Your session expired. Please sign in again.",
+    "pixCreate": "Could not generate the Pix. Please try again.",
+    "stripe": "Could not open card checkout. Please try again."
+  }
+}
