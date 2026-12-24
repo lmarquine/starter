@@ -12,6 +12,9 @@ const s3 = new S3Client({
   endpoint: env.S3_ENDPOINT,
   region: env.S3_REGION,
   forcePathStyle: true,
+  // Default WHEN_SUPPORTED signs x-amz-checksum-crc32 into presigned PUTs. The browser cannot
+  // send that checksum, and S3-compatible stores reject the placeholder digest.
+  requestChecksumCalculation: "WHEN_REQUIRED",
   credentials: { accessKeyId: env.S3_ACCESS_KEY_ID, secretAccessKey: env.S3_SECRET_ACCESS_KEY },
 });
 const Bucket = env.S3_BUCKET;

@@ -15,7 +15,8 @@ export default defineConfig({
   },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
   webServer: {
-    command: process.env.CI ? "pnpm start" : "pnpm dev",
+    // `pnpm start` leaves next-server outside Playwright's process group, so the runner never exits.
+    command: process.env.CI ? `exec ./node_modules/.bin/next start -p ${PORT}` : "pnpm dev",
     url: `http://localhost:${PORT}/api/auth/ok`,
     reuseExistingServer: !process.env.CI,
     env: { DISABLE_RATE_LIMIT: "1" },
