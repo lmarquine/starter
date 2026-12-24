@@ -8,8 +8,10 @@ Next.js 16 · Better Auth · Drizzle/Postgres · shadcn/ui · next-intl · Vites
 ```bash
 newproject loja-x "Loja X"     # função do ~/.bashrc: copia o template e roda o init
 # ou, manualmente, a partir de uma cópia/clone do template:
-./scripts/init.sh loja-x "Loja X" [--no-install]
+./scripts/init.sh loja-x "Loja X" [--no-install] [--admin=voce@exemplo.com | --no-admin]
 ```
+
+Sem essas flags, o `init` pergunta se o projeto terá área de admin. Sem admin, as telas, o design system e as dependências dele são apagados.
 
 O `init` troca `starter`/`Starter` pelo slug/nome, dá ao projeto uma faixa de portas própria
 (base + k·100, registrada em `~/.config/starter/ports`), gera `.env.local` com `BETTER_AUTH_SECRET`,

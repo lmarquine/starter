@@ -1,0 +1,7 @@
+/* Marca do projeto no admin: troque estes valores. O teste em domain/brand.test.ts confere o contraste. */
+.w2v-theme {
+  --w2v-primary: #315dce;
+  --w2v-primary-foreground: #ffffff;
+  --w2v-brand-radius: 9px;
+  --w2v-font: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}

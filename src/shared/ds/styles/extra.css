@@ -1,0 +1,100 @@
+/* What the DS packages leave to the host app (from the reference globals.css), plus admin layout helpers. */
+body {
+  margin: 0;
+}
+.w2v-theme {
+  min-height: 100vh;
+}
+.w2v-theme h1 {
+  font-size: 28px;
+  line-height: 1.25;
+  letter-spacing: -0.9px;
+  margin: 5px 0 4px;
+  font-weight: 700;
+}
+.w2v-theme h2 {
+  font-size: 15px;
+  font-weight: 650;
+  margin: 0 0 4px;
+}
+.w2v-theme p {
+  margin: 0;
+}
+.w2v-theme a {
+  color: inherit;
+}
+.w2v-app-shell :is(.nav-item, .horizontal-nav a, .w2v-btn) {
+  text-decoration: none;
+}
+.w2v-app-shell .sidebar-bottom {
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+}
+.w2v-app-shell .profile {
+  border-top: 0;
+  margin-top: 0;
+}
+.w2v-app-shell .profile small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 150px;
+  white-space: nowrap;
+}
+.admin-stack {
+  display: grid;
+  gap: var(--w2v-gap);
+  min-width: 0;
+}
+.admin-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: var(--w2v-gap);
+}
+.admin-kpis .w2v-card-content {
+  padding-top: 16px;
+  display: grid;
+  gap: 8px;
+}
+.admin-kpis strong {
+  font-size: 26px;
+  letter-spacing: -0.9px;
+}
+.admin-form {
+  display: grid;
+  gap: 14px;
+  max-width: 520px;
+}
+.admin-dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 18px;
+  margin: 0;
+}
+.admin-dl dt {
+  font-size: 11px;
+  color: var(--w2v-muted);
+  margin-bottom: 5px;
+}
+.admin-dl dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.admin-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--w2v-border);
+}
+.admin-check {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+.admin-center {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 24px;
+}

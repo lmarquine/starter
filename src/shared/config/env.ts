@@ -10,6 +10,7 @@ export const env = createEnv({
     BETTER_AUTH_SECRET: z.string().min(32),
     BETTER_AUTH_URL: z.url(),
     PASSKEY_RP_ID: z.string().min(1),
+    ADMIN_EMAILS: optional,
     GOOGLE_CLIENT_ID: optional,
     GOOGLE_CLIENT_SECRET: optional,
     LINKEDIN_CLIENT_ID: optional,

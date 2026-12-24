@@ -21,6 +21,7 @@ export const user = pgTable("user", {
     .notNull(),
   twoFactorEnabled: boolean("two_factor_enabled").default(false),
   stripeCustomerId: text("stripe_customer_id"),
+  role: text("role").default("user"),
 });
 
 export const session = pgTable(
@@ -38,6 +39,7 @@ export const session = pgTable(
     userId: text("user_id")
       .notNull()
       .references(() => user.id, { onDelete: "cascade" }),
+    secondFactor: boolean("second_factor").default(false),
   },
   (table) => [index("session_userId_idx").on(table.userId)],
 );

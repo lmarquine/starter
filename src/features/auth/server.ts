@@ -2,12 +2,16 @@ import { passkey } from "@better-auth/passkey";
 import { stripe } from "@better-auth/stripe";
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
-import { APIError, createAuthMiddleware } from "better-auth/api";
+import { APIError, createAuthMiddleware, getSessionFromCtx } from "better-auth/api";
+import { getSessionCookie } from "better-auth/cookies";
 import { nextCookies } from "better-auth/next-js";
 import { emailOTP, magicLink, twoFactor } from "better-auth/plugins";
 import Stripe from "stripe";
 import { db } from "@/db/client";
 import * as schema from "@/db/schema";
+import { isPrivileged, parseAllowlist } from "@/features/auth/domain/privileged";
+import { isSecondFactorChallenge, needsSecondFactorFirst } from "@/features/auth/domain/second-factor";
+import { findPrivilegeFields } from "@/features/auth/infra/access-repository";
 import { canStartCardSubscription } from "@/features/billing/domain/access";
 import { createBillingRepository } from "@/features/billing/infra/billing-repository";
 import { sendAuthEmail } from "@/features/email";
@@ -58,7 +62,11 @@ export const auth = betterAuth({
   database: drizzleAdapter(db, { provider: "pg", schema }),
   secondaryStorage: redisStorage(getRedis(env.REDIS_URL)),
   rateLimit: { enabled: env.DISABLE_RATE_LIMIT !== "1", storage: "secondary-storage" },
-  session: { storeSessionInDatabase: true },
+  session: {
+    storeSessionInDatabase: true,
+    // Set by the databaseHooks below; never accepted from the client.
+    additionalFields: { secondFactor: { type: "boolean", required: false, defaultValue: false, input: false } },
+  },
   account: { accountLinking: { enabled: true, trustedProviders: ["google", "linkedin"] } },
   emailAndPassword: {
     enabled: true,
@@ -79,8 +87,20 @@ export const auth = betterAuth({
   },
   socialProviders,
   hooks: {
-    // LGPD: explicit acceptance for email sign-up; social sign-up shows the notice on the button.
     before: createAuthMiddleware(async (ctx) => {
+      // A privileged account only touches its second factor from a session that already used one.
+      if (needsSecondFactorFirst(ctx.path)) {
+        const current = await getSessionFromCtx(ctx);
+        const fields = current && (await findPrivilegeFields(db, current.user.id));
+        if (
+          current?.session.secondFactor !== true &&
+          fields &&
+          isPrivileged(fields, parseAllowlist(env.ADMIN_EMAILS))
+        ) {
+          throw new APIError("FORBIDDEN", { code: "SECOND_FACTOR_REQUIRED", message: "Second factor required" });
+        }
+      }
+      // LGPD: explicit acceptance for email sign-up; social sign-up shows the notice on the button.
       if (ctx.path === "/sign-up/email" && ctx.body?.acceptTerms !== true) {
         throw new APIError("BAD_REQUEST", { code: "TERMS_NOT_ACCEPTED", message: "Terms must be accepted" });
       }
@@ -88,8 +108,17 @@ export const auth = betterAuth({
   },
   databaseHooks: {
     user: { create: { after: (user) => consents.recordCurrent(user.id) } },
+    session: {
+      create: {
+        before: async (session, ctx) => {
+          const signedIn = Boolean(ctx?.headers && getSessionCookie(ctx.headers));
+          return { data: { ...session, secondFactor: isSecondFactorChallenge(ctx?.path, signedIn) } };
+        },
+      },
+    },
   },
   user: {
+    additionalFields: { role: { type: "string", required: false, defaultValue: "user", input: false } },
     deleteUser: {
       enabled: true,
       sendDeleteAccountVerification: async ({ user, url }) => {

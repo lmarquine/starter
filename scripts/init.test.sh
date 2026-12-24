@@ -33,8 +33,23 @@ grep -q 'template:start' README.md && fail "template section kept in README"
 grep -q '^loja-x 2$' "$tmp/ports" || fail "registry"
 (set -a && . ./.env.local) || fail ".env.local is not shell-sourceable"
 
+[[ ! -d 'src/app/[locale]/(admin)' && ! -d src/features/admin && ! -d src/shared/ds && ! -d e2e/admin ]] || fail "admin left behind without --admin"
+[[ ! -e messages/en/admin.json ]] || fail "admin messages left behind"
+grep -qE '"admin"|/admin"' src/i18n/request.ts src/proxy.ts && fail "admin references left"
+grep -qE '@tanstack/react-table|@radix-ui/react-dialog"' package.json && fail "admin dependencies left"
+
+# With admin: files stay and the e-mail goes to .env.local only.
+mkdir "$tmp/adm"
+tar -C "$root" --exclude=node_modules --exclude=.git --exclude=.next --exclude=.env.local -cf - . | tar -C "$tmp/adm" -xf -
+(cd "$tmp/adm" && STARTER_PORT_REGISTRY="$tmp/ports" STARTER_SKIP_GIT=1 ./scripts/init.sh loja-y --no-install --admin=dono@example.com >/dev/null)
+[[ -d "$tmp/adm/src/features/admin" && -d "$tmp/adm/src/shared/ds" ]] || fail "admin removed despite --admin"
+grep -q '^ADMIN_EMAILS=dono@example.com$' "$tmp/adm/.env.local" || fail "admin e-mail"
+grep -q 'ADMIN_EMAILS=dono' "$tmp/adm/.env.example" && fail "e-mail leaked into .env.example"
+grep -q 'admin:start' "$tmp/adm/CLAUDE.md" && fail "admin markers left"
+
 # Bad input is refused.
 cp -r "$root/scripts" "$tmp/s2" && cd "$tmp" && mkdir b && cd b && cp -r "$tmp/s2" scripts && echo '{"name": "starter"}' >package.json
 ./scripts/init.sh 'Bad_Slug' --no-install 2>/dev/null && fail "bad slug accepted"
 ./scripts/init.sh ok-slug 'x"y' --no-install 2>/dev/null && fail "bad name accepted"
+./scripts/init.sh ok-slug --no-install --admin='a@b.co;rm' 2>/dev/null && fail "bad admin e-mail accepted"
 echo "init.test: ok"

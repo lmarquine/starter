@@ -15,6 +15,7 @@ const repo: UserDataRepository = {
     updatedAt: at,
     twoFactorEnabled: false,
     stripeCustomerId: "cus_1",
+    role: "user",
   }),
   listAccounts: async () => [
     {
@@ -43,6 +44,7 @@ const repo: UserDataRepository = {
       ipAddress: "127.0.0.1",
       userAgent: "UA",
       userId,
+      secondFactor: false,
     },
   ],
   listPasskeys: async () => [

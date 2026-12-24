@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # One-time setup of a project created from this template:
-#   ./scripts/init.sh <slug> ["Display Name"] [--no-install]
+#   ./scripts/init.sh <slug> ["Display Name"] [--no-install] [--admin=<email> | --no-admin]
+# Without either admin flag it asks on a terminal, and defaults to no admin otherwise.
 # Renames starter/Starter, gives the project its own port range, writes .env.local,
 # commits, then (unless --no-install) installs deps, starts Docker and migrates.
 # Deletes itself; re-running on an initialized project is refused.
@@ -10,9 +11,17 @@ cd "$(dirname "$0")/.."
 die() { echo "init: $*" >&2; exit 1; }
 
 install=1
+admin=""        # yes | no | "" (ask)
+admin_email=""
 args=()
 for a in "$@"; do
-  if [[ "$a" == "--no-install" ]]; then install=0; else args+=("$a"); fi
+  case "$a" in
+    --no-install) install=0 ;;
+    --admin=*) admin=yes admin_email="${a#--admin=}" ;;
+    --no-admin) admin=no ;;
+    --*) die "unknown option $a" ;;
+    *) args+=("$a") ;;
+  esac
 done
 slug="${args[0]:-}"
 name="${args[1]:-}"
@@ -22,6 +31,20 @@ name="${args[1]:-}"
 grep -q '"name": "starter"' package.json || die "already initialized (package.json name is not 'starter')"
 command -v perl >/dev/null || die "perl is required"
 command -v openssl >/dev/null || die "openssl is required"
+
+if [[ -z "$admin" ]]; then
+  admin=no
+  if [[ -t 0 ]]; then
+    read -rp "Vai ter área de admin? [s/N] " answer
+    if [[ "$answer" =~ ^[sSyY] ]]; then
+      admin=yes
+      read -rp "E-mail do primeiro admin: " admin_email
+    fi
+  fi
+fi
+if [[ "$admin" == yes ]]; then
+  [[ "$admin_email" =~ ^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$ ]] || die "invalid admin e-mail '${admin_email}'"
+fi
 
 # --- ports: base + k*100; k recorded in a registry so stopped projects keep theirs ---
 registry="${STARTER_PORT_REGISTRY:-${XDG_CONFIG_HOME:-$HOME/.config}/starter/ports}"
@@ -37,6 +60,20 @@ for k in $(seq 1 50); do # k=0 is the template's own range
   [[ $busy -eq 0 ]] && { offset=$k; break; }
 done
 [[ -n "$offset" ]] || die "no free port range found (registry: $registry)"
+
+# --- admin area (optional) ---
+if [[ "$admin" == yes ]]; then
+  perl -pi -e 's/^<!-- admin:(start|end) -->\n//' CLAUDE.md
+else
+  rm -rf 'src/app/[locale]/(admin)' src/features/admin src/shared/ds messages/*/admin.json e2e/admin docs/admin
+  perl -pi -e 's/, "admin"\] as const/] as const/' src/i18n/request.ts
+  perl -pi -e 's/, "\/admin"\]/]/' src/proxy.ts
+  perl -ni -e 'print unless m{"!src/shared/ds"}' biome.json
+  perl -0pi -e 's/<!-- admin:start -->.*?<!-- admin:end -->\n?//s' CLAUDE.md
+  # Admin-only dependencies. The lockfile must follow, or CI's --frozen-lockfile fails.
+  pnpm remove --lockfile-only @radix-ui/react-dialog @tanstack/react-table >/dev/null 2>&1 ||
+    echo "init: aviso: não removi as dependências do admin; rode 'pnpm remove @radix-ui/react-dialog @tanstack/react-table'"
+fi
 
 # Text files we own (lockfile and binaries excluded).
 mapfile -t files < <(grep -rlI --exclude=pnpm-lock.yaml --exclude-dir=node_modules --exclude-dir=.git --exclude-dir=.next --exclude-dir=scripts -e '' .)
@@ -62,6 +99,7 @@ perl -0pi -e 's/<!-- template:start -->.*?<!-- template:end -->\n?//s' README.md
 [[ -f .env.local ]] || cp .env.example .env.local
 secret=$(openssl rand -base64 32)
 SECRET="$secret" perl -pi -e 's/^BETTER_AUTH_SECRET=.*/BETTER_AUTH_SECRET=$ENV{SECRET}/' .env.local
+[[ "$admin" == yes ]] && EMAIL="$admin_email" perl -pi -e 's/^ADMIN_EMAILS=.*/ADMIN_EMAILS=$ENV{EMAIL}/' .env.local
 
 echo "$slug $offset" >>"$registry"
 rm -f scripts/init.sh scripts/init.test.sh

@@ -8,6 +8,13 @@
       "when": 1794920728789,
       "tag": "0000_fair_living_lightning",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797748745397,
+      "tag": "0001_freezing_kree",
+      "breakpoints": true
     }
   ]
 }

@@ -21,13 +21,13 @@ pnpm email:dev                # preview dos templates React Email
 
 ## Arquitetura (feature-sliced leve)
 ```
-src/app/[locale]/...     rotas finas: compõem componentes de features; root layout em [locale]
-src/app/api/...          route handlers (auth, webhooks, downloads)
+src/app/[locale]/(site)/...   rotas finas do site; root layout em (site)
+src/app/api/...               route handlers (auth, webhooks, downloads)
 src/features/<f>/
-  domain/                regras puras (sem Next, DB, env) → *.test.ts
-  application/           use-cases; dependências via parâmetro (portas = interfaces)
-  infra/                 Drizzle repos (recebem db), clientes HTTP, adapters → *.int.test.ts
-  ui/                    componentes + server actions finas (Zod → getSession → use-case)
+  domain/                     regras puras (sem Next, DB, env) → *.test.ts
+  application/                use-cases; dependências via parâmetro (portas = interfaces)
+  infra/                      Drizzle repos (recebem db), clientes HTTP, adapters → *.int.test.ts
+  ui/                         componentes + server actions finas (Zod → getSession → use-case)
 src/shared/{ui,components,lib,config}   shadcn (ui), layout comum, env tipado
 src/db/schema/{auth,app}.ts             auth.ts é GERADO (não editar); app.ts é nosso
 messages/<locale>/<namespace>.json      um namespace por feature (registrar em src/i18n/request.ts)
@@ -46,6 +46,11 @@ Features: `auth` (Better Auth), `email` (porta EmailSender: smtp/resend/ses via 
 - **TDD**: teste falhando primeiro. Domínio → unit; repositório → integração (Testcontainers, `src/test/pg.ts`); fluxo crítico → E2E. Use a skill `nova-feature` para começar uma feature.
 - Sem `any`, sem `console.log`, arquivos pequenos, Zod nas bordas, imutabilidade.
 - Nunca commitar `.env*` (exceto `.env.example`) nem o pacote Pro inteiro (só os componentes copiados).
+
+<!-- admin:start -->
+## Admin
+Esqueleto em `src/app/[locale]/(admin)` + `src/features/admin`; visual do Web2View DS em `src/shared/ds` (só no admin). Como criar tela: `docs/admin/guia.md`. Toda página do admin usa `<AdminPage>`; toda Server Action checa `getAdminAccess()`.
+<!-- admin:end -->
 
 ## Deploy
 Railway (`railway.json`): app + Postgres + Redis; `pnpm db:migrate` no pre-deploy; healthcheck `/api/auth/ok`. Variáveis = `.env.example`. Em prod: `EMAIL_PROVIDER=ses`, S3_* do Backblaze B2, `PASSKEY_RP_ID` = domínio.

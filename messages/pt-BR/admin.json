@@ -1,0 +1,159 @@
+{
+  "title": "Administração",
+  "example": "Dados de exemplo",
+  "exampleHint": "Esta tela é um modelo. Ligue aos dados do seu projeto.",
+  "shell": {
+    "subtitle": "Painel administrativo",
+    "breadcrumb": "Admin",
+    "skip": "Ir para o conteúdo",
+    "menu": "Menu de navegação",
+    "openMenu": "Abrir menu",
+    "closeMenu": "Fechar navegação",
+    "toggleSidebar": "Alternar barra lateral",
+    "mainNav": "Navegação principal",
+    "horizontalNav": "Navegação horizontal",
+    "backToSite": "Voltar ao site",
+    "theme": "Aparência: {theme}. Alternar"
+  },
+  "theme": {
+    "system": "sistema",
+    "light": "clara",
+    "dark": "escura"
+  },
+  "menu": {
+    "management": "Gestão",
+    "examples": "Modelos",
+    "overview": "Visão geral",
+    "users": "Usuários",
+    "detail": "Detalhe",
+    "form": "Formulário",
+    "settings": "Configurações",
+    "states": "Estados"
+  },
+  "secondFactor": {
+    "title": "Segundo fator obrigatório",
+    "description": "Ative o 2FA na sua conta, saia e entre de novo com o código ou com uma passkey.",
+    "action": "Abrir minha conta"
+  },
+  "overview": {
+    "description": "Acompanhe a saúde do seu negócio.",
+    "revenue": "Receita do mês",
+    "customers": "Clientes ativos",
+    "orders": "Pedidos hoje",
+    "churn": "Cancelamentos",
+    "activity": "Atividade recente",
+    "signup": "Novo cadastro",
+    "signupStatus": "Concluído",
+    "payment": "Pagamento",
+    "paymentStatus": "Pendente",
+    "cancel": "Assinatura",
+    "cancelStatus": "Cancelada"
+  },
+  "users": {
+    "title": "Usuários",
+    "description": "Contas cadastradas no projeto.",
+    "name": "Nome",
+    "email": "E-mail",
+    "role": "Papel",
+    "status": "Situação",
+    "createdAt": "Cadastro",
+    "admin": "Admin",
+    "user": "Usuário",
+    "verified": "Verificado",
+    "pending": "Pendente",
+    "search": "Buscar por nome ou e-mail",
+    "empty": "Nenhum usuário encontrado."
+  },
+  "grid": {
+    "search": "Buscar registros",
+    "actions": "Ações",
+    "openRecord": "Abrir registro",
+    "openRow": "Abrir {name}",
+    "filters": "Filtros",
+    "columns": "Colunas",
+    "cardsView": "Visualização em cards",
+    "tableView": "Visualização em tabela",
+    "advancedFilters": "Filtros avançados",
+    "noFilters": "Sem filtros configurados.",
+    "manageColumns": "Gerenciar colunas",
+    "loadError": "Não foi possível carregar os registros",
+    "loadErrorDescription": "Tente novamente.",
+    "retry": "Tentar novamente",
+    "loading": "Carregando registros…",
+    "emptyDescription": "Altere a busca ou os filtros.",
+    "clearFilters": "Limpar filtros",
+    "scrollRegion": "Tabela rolável: {caption}",
+    "summary": "{total, plural, one {# registro} other {# registros}}",
+    "perPage": "Por página",
+    "rowsPerPage": "Registros por página",
+    "previousPage": "Página anterior",
+    "nextPage": "Próxima página"
+  },
+  "detail": {
+    "edit": "Editar",
+    "active": "Ativa",
+    "history": "Histórico",
+    "historyText": "Eventos relacionados a este registro.",
+    "name": "Nome",
+    "email": "E-mail",
+    "plan": "Plano",
+    "since": "Cliente desde"
+  },
+  "form": {
+    "description": "Modelo de cadastro com validação.",
+    "section": "Dados do cliente",
+    "name": "Nome",
+    "email": "E-mail",
+    "plan": "Plano",
+    "basic": "Básico",
+    "pro": "Pro",
+    "notes": "Observações",
+    "notesHint": "Até 500 caracteres.",
+    "submit": "Salvar",
+    "saved": "Dados válidos (nada foi enviado)",
+    "nameError": "Informe o nome.",
+    "emailError": "Informe um e-mail válido."
+  },
+  "settings": {
+    "description": "Modelo de preferências em seções.",
+    "notifications": "Notificações",
+    "notificationsHint": "O que o sistema envia.",
+    "email": "Avisos por e-mail",
+    "weekly": "Resumo semanal",
+    "access": "Acesso",
+    "accessHint": "Quem pode entrar.",
+    "signups": "Permitir novos cadastros",
+    "maintenance": "Modo manutenção"
+  },
+  "states": {
+    "description": "Estados que toda tela com dados precisa tratar.",
+    "loading": {
+      "title": "Carregando dados",
+      "text": "Aguarde enquanto buscamos os registros."
+    },
+    "empty": {
+      "title": "Nenhum registro ainda",
+      "text": "Adicione o primeiro registro para começar."
+    },
+    "no-results": {
+      "title": "Nenhum resultado",
+      "text": "Altere a busca ou remova os filtros."
+    },
+    "error": {
+      "title": "Não foi possível carregar",
+      "text": "Tente novamente em instantes."
+    },
+    "offline": {
+      "title": "Você está offline",
+      "text": "Verifique sua conexão."
+    },
+    "forbidden": {
+      "title": "Acesso indisponível",
+      "text": "Seu perfil não tem permissão."
+    },
+    "success": {
+      "title": "Operação concluída",
+      "text": "Os dados foram processados."
+    }
+  }
+}

@@ -17,6 +17,7 @@
       "!vendor",
       "!src/db/schema/auth.ts",
       "!src/shared/ui",
+      "!src/shared/ds",
       "!playwright-report",
       "!test-results",
       "!.vitest"

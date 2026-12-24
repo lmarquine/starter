@@ -1,0 +1,155 @@
+/* Web2View DS tokens, scoped to the admin. Brand values come from the app (brand.css). */
+.w2v-theme {
+  --w2v-spacing-0: 0px;
+  --w2v-spacing-1: 4px;
+  --w2v-spacing-2: 8px;
+  --w2v-spacing-3: 12px;
+  --w2v-spacing-4: 16px;
+  --w2v-spacing-5: 20px;
+  --w2v-spacing-6: 24px;
+  --w2v-spacing-8: 32px;
+  --w2v-spacing-10: 40px;
+  --w2v-spacing-12: 48px;
+  --w2v-spacing-16: 64px;
+  --w2v-font-size-xs: 11px;
+  --w2v-font-size-sm: 12px;
+  --w2v-font-size-base: 14px;
+  --w2v-font-size-lg: 16px;
+  --w2v-font-size-xl: 20px;
+  --w2v-font-size-2xl: 24px;
+  --w2v-font-size-3xl: 28px;
+  --w2v-font-size-4xl: 32px;
+  --w2v-font-weight-regular: 400;
+  --w2v-font-weight-medium: 500;
+  --w2v-font-weight-semibold: 600;
+  --w2v-font-weight-bold: 700;
+  --w2v-radius-none: 0px;
+  --w2v-radius-sm: 4px;
+  --w2v-radius-md: 8px;
+  --w2v-radius-lg: 12px;
+  --w2v-radius-xl: 16px;
+  --w2v-radius-pill: 9999px;
+  --w2v-breakpoint-sm: 640px;
+  --w2v-breakpoint-md: 768px;
+  --w2v-breakpoint-lg: 1024px;
+  --w2v-breakpoint-xl: 1280px;
+  --w2v-breakpoint-2xl: 1536px;
+  --w2v-motion-fast: 120ms;
+  --w2v-motion-normal: 180ms;
+  --w2v-motion-slow: 250ms;
+  /* Derived from the brand colour, so any brand stays readable in both themes (see theme.test.ts). */
+  --w2v-brand-accent: color-mix(in srgb, var(--w2v-primary) 8%, #ffffff);
+  --w2v-accent-dark: color-mix(in srgb, var(--w2v-primary) 25%, #19212e);
+  --w2v-primary-text-dark: color-mix(in srgb, var(--w2v-primary) 40%, #ffffff);
+  --w2v-background: #f6f8fb;
+  --w2v-surface: #ffffff;
+  --w2v-foreground: #182235;
+  --w2v-muted: #526176;
+  --w2v-border: #e1e6ed;
+  --w2v-accent: var(--w2v-brand-accent);
+  --w2v-success: #087b52;
+  --w2v-warning: #8d5b0b;
+  --w2v-destructive: #a33229;
+  --w2v-surface-hover: #f4f6f9;
+  --w2v-sidebar: #ffffff;
+  --w2v-success-background: #e6f7ee;
+  --w2v-warning-background: #fff4d8;
+  --w2v-destructive-background: #fee9e7;
+  --w2v-brand-text: var(--w2v-primary);
+  --w2v-focus: var(--w2v-primary);
+  --w2v-page-padding: 24px;
+  --w2v-gap: 18px;
+  --w2v-table-cell-y: 14px;
+}
+.w2v-theme,
+.shell {
+  --background: var(--w2v-background);
+  --card: var(--w2v-surface);
+  --foreground: var(--w2v-foreground);
+  --muted: var(--w2v-muted);
+  --border: var(--w2v-border);
+  --primary: var(--w2v-primary);
+  --brand-accent: var(--w2v-accent);
+  --accent: var(--w2v-accent);
+  --hover: var(--w2v-surface-hover);
+  --positive: var(--w2v-success);
+  --sidebar: var(--w2v-sidebar);
+  --radius: var(--w2v-brand-radius);
+  --padding: var(--w2v-page-padding);
+  --gap: var(--w2v-gap);
+  --row: var(--w2v-table-cell-y);
+}
+[data-density="compact"] {
+  --w2v-page-padding: 18px;
+  --w2v-gap: 12px;
+  --w2v-table-cell-y: 8px;
+}
+[data-density="comfortable"] {
+  --w2v-page-padding: 24px;
+  --w2v-gap: 18px;
+  --w2v-table-cell-y: 14px;
+}
+[data-density="spacious"] {
+  --w2v-page-padding: 32px;
+  --w2v-gap: 24px;
+  --w2v-table-cell-y: 19px;
+}
+[data-theme="light"] {
+  --w2v-background: #f6f8fb;
+  --w2v-surface: #ffffff;
+  --w2v-foreground: #182235;
+  --w2v-muted: #526176;
+  --w2v-border: #e1e6ed;
+  --w2v-accent: var(--w2v-brand-accent);
+  --w2v-success: #087b52;
+  --w2v-warning: #8d5b0b;
+  --w2v-destructive: #a33229;
+  --w2v-surface-hover: #f4f6f9;
+  --w2v-sidebar: #ffffff;
+  --w2v-focus: var(--w2v-primary);
+  --w2v-success-background: #e6f7ee;
+  --w2v-warning-background: #fff4d8;
+  --w2v-destructive-background: #fee9e7;
+  --w2v-brand-text: var(--w2v-primary);
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --w2v-background: #10151f;
+  --w2v-surface: #19212e;
+  --w2v-foreground: #edf2f8;
+  --w2v-muted: #9aa9bd;
+  --w2v-border: #303b4c;
+  --w2v-accent: var(--w2v-accent-dark);
+  --w2v-success: #59d5a4;
+  --w2v-warning: #f5c86d;
+  --w2v-destructive: #ff9088;
+  --w2v-surface-hover: #222d3d;
+  --w2v-sidebar: #151e2b;
+  --w2v-focus: var(--w2v-primary-text-dark);
+  --w2v-success-background: #1b3c30;
+  --w2v-warning-background: #42351c;
+  --w2v-destructive-background: #48272b;
+  --w2v-brand-text: var(--w2v-primary-text-dark);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  [data-theme="system"] {
+    --w2v-background: #10151f;
+    --w2v-surface: #19212e;
+    --w2v-foreground: #edf2f8;
+    --w2v-muted: #9aa9bd;
+    --w2v-border: #303b4c;
+    --w2v-accent: var(--w2v-accent-dark);
+    --w2v-success: #59d5a4;
+    --w2v-warning: #f5c86d;
+    --w2v-destructive: #ff9088;
+    --w2v-surface-hover: #222d3d;
+    --w2v-sidebar: #151e2b;
+    --w2v-focus: var(--w2v-primary-text-dark);
+    --w2v-success-background: #1b3c30;
+    --w2v-warning-background: #42351c;
+    --w2v-destructive-background: #48272b;
+    --w2v-brand-text: var(--w2v-primary-text-dark);
+    color-scheme: dark;
+  }
+}

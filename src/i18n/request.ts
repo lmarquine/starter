@@ -4,7 +4,7 @@ import { getRequestConfig } from "next-intl/server";
 import { routing } from "./routing";
 
 // One JSON per feature namespace keeps parallel feature work conflict-free.
-export const NAMESPACES = ["common", "auth", "account", "billing", "legal"] as const;
+export const NAMESPACES = ["common", "auth", "account", "billing", "legal", "admin"] as const;
 
 async function loadMessages(locale: string) {
   const entries = await Promise.all(

@@ -1,0 +1,159 @@
+{
+  "title": "Administration",
+  "example": "Example data",
+  "exampleHint": "This screen is a template. Wire it to your project's data.",
+  "shell": {
+    "subtitle": "Admin panel",
+    "breadcrumb": "Admin",
+    "skip": "Skip to content",
+    "menu": "Navigation menu",
+    "openMenu": "Open menu",
+    "closeMenu": "Close navigation",
+    "toggleSidebar": "Toggle sidebar",
+    "mainNav": "Main navigation",
+    "horizontalNav": "Horizontal navigation",
+    "backToSite": "Back to site",
+    "theme": "Appearance: {theme}. Toggle"
+  },
+  "theme": {
+    "system": "system",
+    "light": "light",
+    "dark": "dark"
+  },
+  "menu": {
+    "management": "Management",
+    "examples": "Templates",
+    "overview": "Overview",
+    "users": "Users",
+    "detail": "Detail",
+    "form": "Form",
+    "settings": "Settings",
+    "states": "States"
+  },
+  "secondFactor": {
+    "title": "Second factor required",
+    "description": "Enable 2FA on your account, then sign out and sign in again with the code or a passkey.",
+    "action": "Open my account"
+  },
+  "overview": {
+    "description": "Track the health of your business.",
+    "revenue": "Monthly revenue",
+    "customers": "Active customers",
+    "orders": "Orders today",
+    "churn": "Churn",
+    "activity": "Recent activity",
+    "signup": "New sign-up",
+    "signupStatus": "Done",
+    "payment": "Payment",
+    "paymentStatus": "Pending",
+    "cancel": "Subscription",
+    "cancelStatus": "Canceled"
+  },
+  "users": {
+    "title": "Users",
+    "description": "Accounts registered in this project.",
+    "name": "Name",
+    "email": "Email",
+    "role": "Role",
+    "status": "Status",
+    "createdAt": "Signed up",
+    "admin": "Admin",
+    "user": "User",
+    "verified": "Verified",
+    "pending": "Pending",
+    "search": "Search by name or email",
+    "empty": "No users found."
+  },
+  "grid": {
+    "search": "Search records",
+    "actions": "Actions",
+    "openRecord": "Open record",
+    "openRow": "Open {name}",
+    "filters": "Filters",
+    "columns": "Columns",
+    "cardsView": "Card view",
+    "tableView": "Table view",
+    "advancedFilters": "Advanced filters",
+    "noFilters": "No filters configured.",
+    "manageColumns": "Manage columns",
+    "loadError": "Could not load the records",
+    "loadErrorDescription": "Please try again.",
+    "retry": "Try again",
+    "loading": "Loading records…",
+    "emptyDescription": "Change the search or filters.",
+    "clearFilters": "Clear filters",
+    "scrollRegion": "Scrollable table: {caption}",
+    "summary": "{total, plural, one {# record} other {# records}}",
+    "perPage": "Per page",
+    "rowsPerPage": "Records per page",
+    "previousPage": "Previous page",
+    "nextPage": "Next page"
+  },
+  "detail": {
+    "edit": "Edit",
+    "active": "Active",
+    "history": "History",
+    "historyText": "Events related to this record.",
+    "name": "Name",
+    "email": "Email",
+    "plan": "Plan",
+    "since": "Customer since"
+  },
+  "form": {
+    "description": "Data entry template with validation.",
+    "section": "Customer data",
+    "name": "Name",
+    "email": "Email",
+    "plan": "Plan",
+    "basic": "Basic",
+    "pro": "Pro",
+    "notes": "Notes",
+    "notesHint": "Up to 500 characters.",
+    "submit": "Save",
+    "saved": "Valid data (nothing was sent)",
+    "nameError": "Enter the name.",
+    "emailError": "Enter a valid email."
+  },
+  "settings": {
+    "description": "Sectioned preferences template.",
+    "notifications": "Notifications",
+    "notificationsHint": "What the system sends.",
+    "email": "Email alerts",
+    "weekly": "Weekly summary",
+    "access": "Access",
+    "accessHint": "Who can get in.",
+    "signups": "Allow new sign-ups",
+    "maintenance": "Maintenance mode"
+  },
+  "states": {
+    "description": "States every data screen needs to handle.",
+    "loading": {
+      "title": "Loading data",
+      "text": "Fetching the records."
+    },
+    "empty": {
+      "title": "No records yet",
+      "text": "Add the first record to get started."
+    },
+    "no-results": {
+      "title": "No results",
+      "text": "Change the search or remove filters."
+    },
+    "error": {
+      "title": "Could not load",
+      "text": "Try again shortly."
+    },
+    "offline": {
+      "title": "You are offline",
+      "text": "Check your connection."
+    },
+    "forbidden": {
+      "title": "No access",
+      "text": "Your profile lacks permission."
+    },
+    "success": {
+      "title": "Done",
+      "text": "The data was processed."
+    }
+  }
+}

@@ -9,7 +9,7 @@ import { routing } from "@/i18n/routing";
 import { SiteFooter } from "@/shared/components/site-footer";
 import { SiteHeader } from "@/shared/components/site-header";
 import { Toaster } from "@/shared/ui/sonner";
-import "../globals.css";
+import "../../globals.css";
 
 const geistSans = Geist({ variable: "--font-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
