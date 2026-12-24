@@ -27,14 +27,16 @@ Data: 2026-11-17. Fonte de verdade para o setup; o `CLAUDE.md` resume isto.
 | Infra | Railway (app + Postgres + Redis); migrations no pre-deploy |
 | CI | GitHub Actions: biome, typecheck, vitest, playwright |
 
+<!-- admin:start -->
 ## Admin (opcional)
 Esqueleto de painel em `/admin` (Web2View DS copiado, CSS isolado por root layout próprio). Papel `admin` em campo
 adicional do usuário, sem o plugin `admin` do Better Auth; 2FA exigido em produção pela origem da sessão. Ver `docs/admin/`.
+<!-- admin:end -->
 
 ## Arquitetura (feature-sliced leve)
 ```
 src/
-  app/[locale]/...        # rotas finas: chamam use-cases
+  app/[locale]/(site)/... # rotas finas do site: chamam use-cases
   features/<domínio>/
     domain/               # regras puras, sem Next/DB
     application/          # use-cases (recebem portas por parâmetro)

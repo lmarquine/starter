@@ -15,7 +15,9 @@ Sem essas flags, o `init` pergunta se o projeto terá área de admin. Sem admin,
 
 O `init` troca `starter`/`Starter` pelo slug/nome, dá ao projeto uma faixa de portas própria
 (base + k·100, registrada em `~/.config/starter/ports`), gera `.env.local` com `BETTER_AUTH_SECRET`,
-faz o commit inicial, instala dependências, sobe o Docker e migra. Depois se apaga.
+instala dependências, sobe o Docker e migra, e só então faz o commit inicial e se apaga.
+Se essa etapa falhar, rode o mesmo comando de novo: o init retoma sem trocar a faixa de portas.
+Para liberar a faixa de um projeto apagado, remova a linha daquele slug em `~/.config/starter/ports`.
 Autoverificação: `./scripts/init.test.sh`.
 
 Pacote shadcn Pro (licenciado): fica fora do repo em `~/Sites/shadcn/source`; copie só o componente usado.

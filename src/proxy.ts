@@ -5,7 +5,13 @@ import { routing } from "./i18n/routing";
 
 const intl = createMiddleware(routing);
 
-const PROTECTED = ["/account", "/billing", "/admin"];
+const PROTECTED = [
+  "/account",
+  "/billing",
+  // admin:start
+  "/admin",
+  // admin:end
+];
 const GUEST_ONLY = ["/sign-in", "/sign-up"];
 
 function stripLocale(pathname: string): { prefix: string; path: string } {
